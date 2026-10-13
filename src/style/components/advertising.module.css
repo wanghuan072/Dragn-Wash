@@ -1,0 +1,29 @@
+/* 广告不显示可见标题、边框或额外内边距，上下外边距固定 10px。 */
+.slot {
+  clear: both;
+  width: 100%;
+  min-width: 0;
+  min-height: 90px;
+  margin: 10px 0;
+  padding: 0;
+}
+.frame {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 728px;
+  height: 90px;
+  border: 0;
+  background: transparent;
+}
+/* 核验信息条原有负上边距不能压到 Hero 下方的广告。 */
+.slot + dl { margin-top: 0; }
+@media (max-width: 768px) {
+  .slot { min-height: 250px; }
+  /* 移动端始终使用自己的 300x250 代码，不把 PC 广告缩小。 */
+  .bannerFrame { width: 300px; height: 250px; }
+}
+@media print {
+  .slot { display: none; }
+}

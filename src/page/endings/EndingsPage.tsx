@@ -148,7 +148,7 @@ export default function EndingsPage() {
         <div><strong>Full spoiler warning</strong><p>Every relationship choice and late route result is visible below. Stop here if you want to play the first run blind.</p></div>
       </div>
 
-      <section className={styles.quickAnswer} aria-labelledby="quick-answer-title">
+      <section id="shared-story" className={styles.quickAnswer} aria-labelledby="quick-answer-title">
         <div>
           <p className={styles.kicker}>QUICK ANSWER</p>
           <h2 id="quick-answer-title">Three official endings, connected through two early choices</h2>

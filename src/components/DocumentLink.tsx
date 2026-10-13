@@ -1,11 +1,11 @@
-import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type DocumentLinkProps = Omit<ComponentProps<typeof Link>, "href"> & {
+type DocumentLinkProps = Omit<ComponentProps<"a">, "href"> & {
   href: string;
   children: ReactNode;
 };
 
 export default function DocumentLink({ href, children, ...props }: DocumentLinkProps) {
-  return <Link href={href} {...props}>{children}</Link>;
+  // 独立页面完整导航，使 GA 和广告按新文档初始化；同页锚点仍由浏览器处理。
+  return <a href={href} {...props}>{children}</a>;
 }

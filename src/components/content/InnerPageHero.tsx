@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AdSlot from "@/components/ads/AdSlot";
 import Link from "@/components/DocumentLink";
 import { formatMonthYear } from "@/lib/dates";
 import styles from "@/style/content/inner-page-hero.module.css";
@@ -35,7 +36,8 @@ export default function InnerPageHero({
   const reviewedLabel = reviewedAt ? formatMonthYear(reviewedAt) : undefined;
 
   return (
-    <header className={styles.hero}>
+    <>
+    <header className={styles.hero} data-page-hero>
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
         <span className={styles.breadcrumbLabel}>YOU ARE HERE</span>
         {breadcrumbs.map((item, index) => (
@@ -84,5 +86,8 @@ export default function InnerPageHero({
         <Image className={styles.bubble} src="/images/ui/hero-bubble-single.png" alt="" width={774} height={754} aria-hidden="true" />
       </div>
     </header>
+    {/* 首个广告固定在完整 Hero 之后，不插入标题或图片内部。 */}
+    <AdSlot position="first" />
+    </>
   );
 }
