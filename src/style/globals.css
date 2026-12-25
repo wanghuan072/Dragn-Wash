@@ -173,7 +173,7 @@ li {
   font-size: 0.8rem;
   white-space: nowrap;
 }
-/* 移动端将标题与更多链接上下排列，防止长链接撑出正文和广告容器。 */
+/* 移动端将标题与更多链接上下排列，防止长链接撑出正文容器。 */
 @media (max-width: 768px) {
   .section-heading { flex-direction: column; }
   .section-heading > a { white-space: normal; overflow-wrap: anywhere; }

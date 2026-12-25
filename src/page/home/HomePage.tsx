@@ -1,4 +1,3 @@
-import AdSlot from "@/components/ads/AdSlot";
 import Link from "@/components/DocumentLink";
 import Image from "next/image";
 import { dragons, guides, updates } from "@/lib/content";
@@ -152,7 +151,7 @@ export default function HomePage() {
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <section className={styles.hero} data-page-hero>
+      <section className={styles.hero}>
         <div className={`container ${styles.heroInner}`}>
           <div className={styles.heroDecor} aria-hidden="true">
             <Image
@@ -254,7 +253,6 @@ export default function HomePage() {
           </aside>
         </div>
       </section>
-      <div className="container"><AdSlot position="first" /></div>
       <section
         className={`container ${styles.quickAccess}`}
         aria-label="Quick access"
@@ -271,7 +269,7 @@ export default function HomePage() {
           </Link>
         ))}
       </section>
-      <div className={`container ${styles.homeStack}`} data-home-content>
+      <div className={`container ${styles.homeStack}`}>
         <div className={`${styles.featureGrid} ${styles.continueBoard}`}>
           <section className={styles.continueGuides}>
             <div className="section-heading">

@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
 import AppFooter from "@/components/AppFooter";
 import SocialShare from "@/components/SocialShare";
-import AdSlot from "@/components/ads/AdSlot";
-import PageAdvertising from "@/components/ads/PageAdvertising";
 import { metadataFor } from "@/seo/metadata";
 import { siteName, siteUrl } from "@/config/site";
 import "@/style/globals.css";
@@ -22,8 +20,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* 联盟 Popunder 按平台要求放在 head，每次完整文档访问只加载一次。 */}
-        <script async src="https://pl31788966.profitableratecpmnetwork.com/55/01/6d/55016d0b4c11c7ad189722dc96440a64.js" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9034977025065867"
+          crossOrigin="anonymous"
+        />
         <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-EK27YWLDC3"
@@ -52,9 +53,6 @@ gtag('config', 'G-EK27YWLDC3');`,
         />
         <AppHeader />
         {children}
-        <PageAdvertising />
-        {/* 末位广告固定在全部正文之后、Footer 之前。 */}
-        <div className="container"><AdSlot position="last" /></div>
         <SocialShare variant="floating" />
         <AppFooter />
       </body>
