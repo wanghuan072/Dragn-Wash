@@ -1,5 +1,23 @@
 [
   {
+    "slug": "december-hotfix",
+    "date": "2026-12-03",
+    "title": "Small Hotfix",
+    "tag": "HOTFIX",
+    "description": "A corrupted save could block startup. This patch also restores dialogue expressions for Alexander and Conrad.",
+    "image": "/images/home/steam-4.webp",
+    "imageAlt": "Conrad talking to the player at the wash station"
+  },
+  {
+    "slug": "november-maintenance",
+    "date": "2026-11-05",
+    "title": "Maintenance Update",
+    "tag": "PATCH",
+    "description": "Quick taps now change a dragon’s pose. Ryan gains a roll animation, and Steam Deck players can adjust gamma and brightness.",
+    "image": "/images/home/steam-10.webp",
+    "imageAlt": "Ryan looking down at the player in the wash bay"
+  },
+  {
     "slug": "future-of-drag-n-wash",
     "date": "2026-09-16",
     "title": "Future of Drag'n Wash",

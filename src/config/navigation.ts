@@ -30,6 +30,14 @@ export const primaryNavigation: NavigationItem[] = [
     ],
   },
   { label: "Endings", href: "/endings" },
-  { label: "Mods", href: "/mods" },
+  {
+    label: "Mods",
+    href: "/mods",
+    children: [
+      { label: "VR Mod", description: "PC VR setup and headset controls", href: "/mods#vr" },
+      { label: "Localization Mod", description: "Language packs and installation", href: "/mods/localization" },
+      { label: "Endless Mod", description: "Repeat visits after the credits", href: "/mods#endless" },
+    ],
+  },
   { label: "Updates", href: "/updates" },
 ];

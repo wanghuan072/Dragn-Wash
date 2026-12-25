@@ -83,7 +83,7 @@ export default function DragonDetailPage({ slug }: { slug: string }) {
       headline: `${dragon.name} Route Guide`,
       description: dragon.seoDescription,
       image: `${siteUrl}${dragon.image}`,
-      dateModified: contentReview.checkedAt,
+      dateModified: contentReview.gameUpdateCheckedAt,
       mainEntityOfPage: `${siteUrl}/dragons/${slug}`,
       publisher: { "@type": "Organization", name: siteName },
     },
@@ -118,7 +118,7 @@ export default function DragonDetailPage({ slug }: { slug: string }) {
         lead={profile.heroLead}
         image={dragon.image}
         imageAlt={dragon.imageAlt}
-        reviewedAt={contentReview.checkedAt}
+        reviewedAt={contentReview.gameUpdateCheckedAt}
         plate="DRAGON STORY"
         stamp={"SCENE\nRECORD"}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dragons", href: "/dragons" }, { label: dragon.name }]}
@@ -186,12 +186,15 @@ export default function DragonDetailPage({ slug }: { slug: string }) {
           <section id="issues">
             <h2>{profile.issueTitle}</h2>
             <p><span className="badge">OFFICIAL PATCH</span> {profile.issueText}</p>
-            <div className={styles.inlineLinks}><Link href="/updates#kobold-hotfix">Read the player-impact summary →</Link><Link href="/troubleshooting/stuck-softlock">Recover a stuck interaction →</Link></div>
+            {character === "ryan" && <p>Ryan gained a roll-over animation in the <Link href="/updates#november-maintenance">November update</Link>. If he stays on his side during a wash, tap his side once and release. Holding contact keeps him in place.</p>}
+            {character === "alexander" && <p>The <Link href="/updates#december-hotfix">December hotfix</Link> restored Alexander’s expressions during dialogue. When comparing an older recording with your run, follow the words he uses. A blank expression in the recording can be an animation bug.</p>}
+            {character === "conrad" && <p>The <Link href="/updates#december-hotfix">December hotfix</Link> restored Conrad’s facial expressions and the animations for getting on and off the mount. If an older clip skips that movement, check whether your next objective matches before replaying the scene.</p>}
+            <div className={styles.inlineLinks}><Link href="/updates#kobold-hotfix">September hotfix →</Link><Link href="/troubleshooting/stuck-softlock">Recover a stuck interaction →</Link></div>
           </section>
 
           <section id="identity">
             <h2>How to Recognize {dragon.name}</h2>
-            <p>{dragon.name} is {profile.visual}. His name status is shown above because a common player name and a name printed in official patch notes are different levels of evidence.</p>
+            <p>{dragon.name} is {profile.visual}.</p>
             <Image className={styles.inlineImage} src={dragon.image} width={900} height={506} alt={dragon.imageAlt} />
           </section>
 

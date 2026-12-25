@@ -1,5 +1,5 @@
-/* eslint-disable @next/next/next-script-for-ga */
 import type { Metadata } from "next";
+import Script from "next/script";
 import AppHeader from "@/components/AppHeader";
 import AppFooter from "@/components/AppFooter";
 import SocialShare from "@/components/SocialShare";
@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
   generator: "Next.js",
+  verification: {
+    other: { "msvalidate.01": "D8EF052A74B4BB3D3229205232205792" },
+  },
   ...metadataFor("home", "/"),
 };
 
@@ -24,18 +27,6 @@ export default function RootLayout({
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3939531187802459"
           crossOrigin="anonymous"
-        />
-        <script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-EK27YWLDC3"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-EK27YWLDC3');`,
-          }}
         />
       </head>
       <body id="top">
@@ -55,6 +46,16 @@ gtag('config', 'G-EK27YWLDC3');`,
         {children}
         <SocialShare variant="floating" />
         <AppFooter />
+        <Script id="ga-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-EK27YWLDC3');`}
+        </Script>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-EK27YWLDC3"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

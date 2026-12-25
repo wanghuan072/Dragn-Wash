@@ -121,7 +121,7 @@ function CharacterTimeline({ character }: { character: Exclude<EndingCharacter, 
 
 export default function EndingsPage() {
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "Article", headline: "Drag'n Wash Endings", description: "Follow every filmed Drag'n Wash relationship choice across Conrad, Ryan and Alexander, with full menus, immediate results and cross-character branches.", image: `${siteUrl}/images/og-image.png`, dateModified: "2026-09-29", mainEntityOfPage: `${siteUrl}/endings`, publisher: { "@type": "Organization", name: siteName } },
+    { "@context": "https://schema.org", "@type": "Article", headline: "Drag'n Wash Endings", description: "Follow every filmed Drag'n Wash relationship choice across Conrad, Ryan and Alexander, with full menus, immediate results and cross-character branches.", image: `${siteUrl}/images/og-image.png`, dateModified: "2026-12-25", mainEntityOfPage: `${siteUrl}/endings`, publisher: { "@type": "Organization", name: siteName } },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: siteUrl }, { "@type": "ListItem", position: 2, name: "Endings", item: `${siteUrl}/endings` }] },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: endingFaq.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) },
   ];
@@ -137,7 +137,7 @@ export default function EndingsPage() {
         lead="Start with the complete route map, then check every filmed dialogue menu in scene order. We separate real route locks from ordinary replies so you can replay the ending you want without guessing at a hidden score."
         image="/images/home/steam-5.webp"
         imageAlt="Late Drag'n Wash character scene introducing the game's ending choices"
-        reviewedAt="2026-09-29"
+        reviewedAt="2026-12-25"
         plate="ENDING FIELD MAP"
         stamp={"FULL\nSPOILERS"}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Endings" }]}
@@ -165,6 +165,22 @@ export default function EndingsPage() {
       <div className={`${inner.articleGrid} ${styles.endingsGrid}`}>
         <article className={`${inner.article} ${styles.article}`}>
           <section id="ending-routes" className={styles.treeSection}><EndingRouteMap /></section>
+          <section id="scene-index">
+            <h2>Drag&apos;n Wash Scenes by Character</h2>
+            <p>Find the last conversation you remember. Each list includes alternate outcomes, so you may skip some entries in a single run.</p>
+            <div className={styles.sceneIndex}>
+              {(["conrad", "ryan", "alexander"] as const).map(character => (
+                <nav key={character} aria-labelledby={`index-${character}`} className={styles[character]}>
+                  <h3 id={`index-${character}`}>{character}</h3>
+                  <ol>
+                    {scenesByCharacter(character).map(scene => (
+                      <li key={scene.id}><a href={`#${scene.id}`}>{scene.title}</a></li>
+                    ))}
+                  </ol>
+                </nav>
+              ))}
+            </div>
+          </section>
           <CharacterTimeline character="conrad" />
           <CharacterTimeline character="ryan" />
           <CharacterTimeline character="alexander" />
@@ -203,7 +219,7 @@ export default function EndingsPage() {
         </article>
 
         <aside className={`${inner.sidebar} ${styles.sidebar}`}>
-          <div className="panel"><p className="eyebrow">SCENE INDEX</p><p className={inner.sidebarTitle}>Jump to a choice</p><a href="#ending-routes">Complete route map →</a><a href="#conrad-introduction-choice">Conrad&apos;s route fork →</a><a href="#ryan-picnic-choice">Ryan&apos;s picnic fork →</a><a href="#alexander-final-invitation">Alexander&apos;s invitation →</a><a href="#what-counts">What counts as an ending? →</a><a href="#replay-all-endings">Replay steps →</a><a href="#faq">Endings FAQ →</a></div>
+          <div className="panel"><p className="eyebrow">SCENE INDEX</p><p className={inner.sidebarTitle}>Jump to a choice</p><a href="#ending-routes">Complete route map →</a><a href="#scene-index">All scenes by dragon →</a><a href="#conrad-introduction-choice">Conrad&apos;s route fork →</a><a href="#ryan-picnic-choice">Ryan&apos;s picnic fork →</a><a href="#alexander-final-invitation">Alexander&apos;s invitation →</a><a href="#what-counts">What counts as an ending? →</a><a href="#replay-all-endings">Replay steps →</a><a href="#faq">Endings FAQ →</a></div>
           <div className="panel"><p className="eyebrow">CHARACTER FILES</p><p className={inner.sidebarTitle}>Meet each dragon</p><Link href="/dragons/alexander">Alexander profile →</Link><Link href="/dragons/ryan">Ryan profile →</Link><Link href="/dragons/conrad">Conrad profile →</Link><Link href="/romance">Romance guide →</Link></div>
           <div className="panel"><p className="eyebrow">RUN SUPPORT</p><p className={inner.sidebarTitle}>Before another ending</p><Link href="/walkthrough">Complete walkthrough →</Link><Link href="/troubleshooting/stuck-softlock">Stuck or softlocked? →</Link></div>
         </aside>

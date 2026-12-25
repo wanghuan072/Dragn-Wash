@@ -156,7 +156,12 @@
   .verificationBar div { border-right: 0; border-bottom: 1px solid #465052; }
   .verificationBar div:last-child { border-bottom: 0; }
 }
-@media (max-width: 768px) { .cards { grid-template-columns: 1fr; } .table { font-size: .77rem; } .table th, .table td { padding: 7px; } }
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+  .table { font-size: .77rem; overflow-wrap: anywhere; hyphens: auto; }
+  .table th, .table td { padding: 7px clamp(3px, 1.2vw, 7px); }
+  .table code { hyphens: none; }
+}
 @media (max-width: 1024px) {
   .reference, .checklist { grid-template-columns: 1fr; }
   .referencePage .layout,

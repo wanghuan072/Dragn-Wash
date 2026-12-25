@@ -5,7 +5,7 @@ import Link from "@/components/DocumentLink";
 import { knownIssues } from "@/data/knowledge";
 import styles from "@/style/content/knowledge-tools.module.css";
 
-const quickFilters = ["wash", "stuck", "credits", "launch", "steam deck", "mod"];
+const quickFilters = ["wash", "save", "stuck", "credits", "launch", "steam deck", "mod"];
 
 export default function IssueFinder() {
   const [query, setQuery] = useState("");
@@ -66,7 +66,6 @@ export default function IssueFinder() {
             </dl>
             <div className={styles.issueLinks}>
               <Link href={issue.relatedHref}>Open {issue.title} troubleshooting →</Link>
-              <a href={issue.sourceUrl} target="_blank" rel="noreferrer">Evidence source ↗</a>
             </div>
           </article>
         ))}

@@ -1,16 +1,49 @@
 import Image from "next/image";
 import Link from "@/components/DocumentLink";
 import { metadataFor } from "@/seo/metadata";
-import { officialNews, updates } from "@/lib/content";
+import { updates } from "@/lib/content";
 import styles from "@/style/page/inner.module.css";
 import InnerPageHero from "@/components/content/InnerPageHero";
 import { siteName, siteUrl } from "@/config/site";
-import { formatMonthYear, monthDateTime } from "@/lib/dates";
 import { contentReview, gameStatus } from "@/data/currentFacts";
+
+const patchDate = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
 
 export const metadata = metadataFor("updates", "/updates");
 
 const details: Record<string, { summary: string; changes: string[]; impact: string; links: { label: string; href: string }[] }> = {
+  "december-hotfix": {
+    summary: "Build 27075085 fixes a startup failure and restores missing character animations after the November maintenance update.",
+    changes: [
+      "A corrupted save could prevent the game from reaching the main menu. The game can now start even when it encounters that save.",
+      "Alexander and Conrad show their facial expressions during dialogue again.",
+      "Conrad now plays both the entry and exit animations when using the mount.",
+    ],
+    impact: "If the game stopped opening after a previous session, update first and try reaching the main menu. Then load your usual slot. If only that slot fails, keep a backup before trying any recovery steps. The hotfix addresses startup, but it does not guarantee recovery of a damaged save.",
+    links: [
+      { label: "Troubleshoot startup", href: "/troubleshooting/launch-performance" },
+      { label: "Conrad’s scenes", href: "/dragons/conrad" },
+      { label: "Alexander’s scenes", href: "/dragons/alexander" },
+    ],
+  },
+  "november-maintenance": {
+    summary: "Build 26443382 changes how you ask a dragon to move during a wash and adds display controls for different screens.",
+    changes: [
+      "A quick tap on the side asks a rolled-over dragon to stand. Holding contact and rubbing keeps the current pose.",
+      "Ryan now has a roll-over animation. Alexander’s ending scene has new music.",
+      "Gamma and screen brightness can be adjusted separately. The options menu fits ultrawide screens better, and the credits display correctly at more resolutions.",
+      "The game now tracks save format versions more closely. The patch notes describe no new manual checkpoints.",
+      "The movement update removes the unusually high jumps shown in some early videos.",
+    ],
+    impact: "If you’re trying to reach a dirty spot on the far side, lift your hand after a quick tap and wait for the dragon to move. If you’re already cleaning the right area, keep rubbing so the dragon stays in position.",
+    links: [
+      { label: "Washing and positioning", href: "/guides/how-to-wash" },
+      { label: "Controls", href: "/guides/controls" },
+      { label: "Movement and recovery", href: "/troubleshooting/stuck-softlock#out-of-bounds" },
+    ],
+  },
   "kobold-hotfix": {
     summary: "The first major post-launch hotfix added recovery and comfort options while fixing character, input, Linux, Deck and scene-progression problems.",
     changes: [
@@ -66,6 +99,7 @@ export default function UpdatesPage() {
       name: "Drag'n Wash Updates and Patch Timeline",
       description: "A dated Drag'n Wash update timeline with official changes, practical player impact and current feature status.",
       url: `${siteUrl}/updates`,
+      dateModified: contentReview.gameUpdateCheckedAt,
       isPartOf: { "@type": "WebSite", name: siteName, url: siteUrl },
       mainEntity: {
         "@type": "ItemList",
@@ -103,15 +137,13 @@ export default function UpdatesPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Updates" }]}
       />
       <div className={styles.updateTimeline}>
-        {updates.map((item, index) => {
+        {updates.map((item) => {
           const detail = details[item.slug];
-          const month = monthDateTime(item.date);
-          const showMonth = index === 0 || monthDateTime(updates[index - 1].date) !== month;
           return (
             <article className="panel" id={item.slug} key={item.slug}>
               <div className={styles.updateMarker} aria-hidden="true" />
               <div className={styles.updateDate}>
-                {showMonth && <time dateTime={month}>{formatMonthYear(item.date)}</time>}
+                <time dateTime={item.date}>{patchDate.format(new Date(item.date))}</time>
                 <span className="badge">{item.tag}</span>
               </div>
               <div className={styles.updateBody}>
@@ -122,7 +154,6 @@ export default function UpdatesPage() {
                 <ul>{detail.changes.map((change) => <li key={change}>{change}</li>)}</ul>
                 <div className={styles.impactBox}><strong>What it means for players</strong><p>{detail.impact}</p></div>
                 <div className={styles.inlineLinks}>{detail.links.map((link) => <Link key={link.href} href={link.href}>{link.label} →</Link>)}</div>
-                <a href={officialNews} target="_blank" rel="noreferrer">Read the official announcement feed ↗</a>
               </div>
             </article>
           );
@@ -133,8 +164,8 @@ export default function UpdatesPage() {
         <p>Community interest is useful for understanding what players want, but it is not a roadmap. The table below keeps popular searches separate from features that have actually shipped.</p>
         <div className={styles.compare}>
           <div><strong>Requested feature</strong><strong>Current status</strong><strong>Where to check</strong></div>
-          <div><span>Job Mode or endless washing</span><span>Not confirmed as released</span><Link href="/walkthrough#playtime">Current play structure →</Link></div>
-          <div><span>Scene gallery or chapter select</span><span>{gameStatus.gallery}</span><Link href="/endings#replay-all-endings">Replay status →</Link></div>
+          <div><span>Job Mode or endless washing</span><span>Community mod available for Windows. No official endless mode announced.</span><Link href="/mods#endless">Endless Mod details →</Link></div>
+          <div><span>Scene gallery or chapter select</span><span>No gallery or chapter select announced in the latest patches</span><Link href="/endings#replay-all-endings">Replay status →</Link></div>
           <div><span>SFW mode</span><span>Player request; no official option confirmed</span><Link href="/#adult-content">Content questions →</Link></div>
           <div><span>Custom dragons</span><span>No verified official workflow yet</span><Link href="/mods#status">Mod status →</Link></div>
           <div><span>Steam Workshop</span><span>{gameStatus.workshop}</span><Link href="/mods#workshop">Workshop notes →</Link></div>

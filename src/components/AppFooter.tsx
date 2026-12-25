@@ -1,7 +1,6 @@
 import Link from "@/components/DocumentLink";
 import Image from "next/image";
 import { siteName } from "@/config/site";
-import { steamStore } from "@/lib/content";
 import styles from "@/style/layout/footer.module.css";
 import SocialShare from "@/components/SocialShare";
 
@@ -20,7 +19,7 @@ export default function AppFooter() {
           <div className={styles.coverage} aria-label="Guide coverage">
             <span><b>3</b> Dragons</span><span><b>3</b> Endings</span><span><b>5</b> Guides</span>
           </div>
-          <a href={steamStore} target="_blank" rel="noopener noreferrer">Official game on Steam <span aria-hidden="true">↗</span></a>
+          <Link href="/#buy">Stores &amp; platforms →</Link>
         </div>
         <div>
           <strong><small>01</small> Start Playing</strong>

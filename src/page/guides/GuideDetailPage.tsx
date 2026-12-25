@@ -257,8 +257,29 @@ export default function GuideDetailPage({ slug }: { slug: string }) {
           </section>
           <section id="reference"><h2>{sectionHeadings.reference}</h2><div className={styles.compare}><div><strong>Item or state</strong><strong>What it means</strong><strong>What to do</strong></div>{config.reference.map(([name, meaning, action]) => <div key={name}><strong>{name}</strong><span>{meaning}</span><span>{action}</span></div>)}</div></section>
           <section id="mistakes"><h2>{sectionHeadings.mistakes}</h2><div className={styles.compare}><div><strong>Mistake</strong><strong>Correction</strong><strong>Related help</strong></div>{config.mistakes.map(([mistake, correction]) => <div key={mistake}><strong>{mistake}</strong><span>{correction}</span><Link href="/troubleshooting">Open Drag&apos;n Wash troubleshooting →</Link></div>)}</div></section>
+          {slug === "how-to-wash" && (
+            <section id="stand-up">
+              <h2>How to get a dragon back on his feet</h2>
+              <p>When a dragon rolls onto his back, clean the exposed areas first. To ask him to stand again, give his side one quick tap and lift your hand. Watch for the change in posture before reaching for the sponge.</p>
+              <p>If he stays down, check whether you’re dragging your hand across his side. Since the <Link href="/updates#november-maintenance">November update</Link>, a tap that turns into a rub keeps the current pose. That’s useful when you still have a patch to clean.</p>
+            </section>
+          )}
+          {slug === "controls" && (
+            <section id="pose-controls">
+              <h2>Quick taps, rubbing and empty hands</h2>
+              <p>Tap and release to request a pose change. Keep your hand moving against the dragon to rub without changing his position. If you hear a yip when you press the tool button, check your hands. The November update added that sound when you try to use a tool with nothing equipped.</p>
+              <p>On an LCD Steam Deck, try screen brightness first in bright surroundings. If only the darker parts of the wash bay are hard to see, adjust gamma separately and compare the same spot. See <Link href="/troubleshooting/launch-performance#display">display troubleshooting</Link> if menu buttons also appear misaligned.</p>
+              <h3>Steam Deck and controller checks</h3>
+              <div className={styles.compare}>
+                <div><strong>Task</strong><strong>Gamepad</strong><strong>Steam Deck</strong></div>
+                <div><span>Pick up a tool</span><span>Face the tool and follow its button prompt.</span><span>Compare the prompt with your active Steam Input layout if you remapped the controls.</span></div>
+                <div><span>Change camera feel</span><span>Try Invert Look Y for vertical aim.</span><span>Try Sprayer Reduce Motion if the view feels uncomfortable while rinsing.</span></div>
+                <div><span>Recover camera control</span><span>Release the tool and test the right stick again.</span><span>If spinning begins after a screen tap, check the <Link href="/updates#kobold-hotfix">touchscreen fix</Link> before editing your layout.</span></div>
+              </div>
+            </section>
+          )}
           <section id="faq"><h2>{guide.title} FAQ</h2>{config.faq.map(([question, answer]) => <div className={styles.faqItem} key={question}><h3>{question}</h3><p>{answer}</p></div>)}</section>
-          <section id="sources"><h2>{sectionHeadings.sources}</h2><p><span className="badge">CURRENT GAME</span> Platform features, the three-ending count and patch changes are checked against the game&apos;s store pages and announcements.</p><p><span className="badge muted">PLAYER-REPORTED</span> Opening actions and missed-area checks are practical observations, not universal hidden rules.</p><p>Exact affinity values, tool bonuses and ending thresholds are left out unless they can be repeated on a named build.</p><div className={styles.inlineLinks}><Link href="/sources">How changing details are checked →</Link><a href="https://gatordragongames.itch.io/dragnwash" target="_blank" rel="noreferrer">Official game page ↗</a></div></section>
+          <section id="sources"><h2>{sectionHeadings.sources}</h2><p><span className="badge">CURRENT GAME</span> Platform features, the three-ending count and patch changes are checked against the game&apos;s store pages and announcements.</p><p><span className="badge muted">PLAYER-REPORTED</span> Opening actions and missed-area checks are practical observations, not universal hidden rules.</p><p>Exact affinity values, tool bonuses and ending thresholds are left out unless they can be repeated on a named build.</p><div className={styles.inlineLinks}><Link href="/sources">How changing details are checked →</Link><Link href="/updates">Game updates →</Link></div></section>
         </article>
         <aside className={`${styles.sidebar} ${styles.guideSidebar}`}>
           <div className="panel"><p className="eyebrow">PAGE GUIDE</p><p className={styles.sidebarTitle}>On this page</p>{sectionLinks.map(([label, href]) => <a href={`#${href}`} key={href}>{label} →</a>)}</div>

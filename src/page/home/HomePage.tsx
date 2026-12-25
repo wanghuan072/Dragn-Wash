@@ -420,6 +420,13 @@ export default function HomePage() {
                 "A dragon reacting during a story conversation",
               ],
               [
+                "Choose a Date",
+                "Compare Conrad’s introduction with Ryan’s picnic before committing to a relationship.",
+                "/endings#scene-index",
+                "steam-4.webp",
+                "Conrad talking to the player in the wash bay",
+              ],
+              [
                 "Finish and Replay",
                 "Record the ending you saw before beginning another run.",
                 "/endings",
@@ -451,7 +458,7 @@ export default function HomePage() {
             <Link href="/updates">View all Drag&apos;n Wash updates →</Link>
           </div>
           <div className={styles.updateGrid}>
-            {updates.map((item) => (
+            {updates.slice(0, 3).map((item) => (
               <Link
                 href={`/updates#${item.slug}`}
                 className={styles.updateCard}

@@ -16,7 +16,7 @@ export default function HelpDetailPage({ slug }: { slug: string }) {
       headline: title,
       description,
       image: `${siteUrl}${stuck ? "/images/home/steam-2.webp" : "/images/guides/steam-11.webp"}`,
-      dateModified: "2026-09-23",
+      dateModified: "2026-12-25",
       mainEntityOfPage: `${siteUrl}${path}`,
       publisher: { "@type": "Organization", name: siteName },
     },
@@ -41,7 +41,7 @@ export default function HelpDetailPage({ slug }: { slug: string }) {
         lead={stuck ? "Try the in-game recovery option before throwing away your progress." : "A short checklist for a wash that looks complete but does not advance."}
         image={stuck ? "/images/home/steam-2.webp" : "/images/guides/steam-11.webp"}
         imageAlt={stuck ? "Drag'n Wash station during a troubleshooting check" : "A dragon being rinsed while checking wash progress"}
-        reviewedAt="2026-09-23"
+        reviewedAt="2026-12-25"
         plate="RECOVERY PROCEDURE"
         stamp={"TRY THIS\nFIRST"}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Troubleshooting", href: "/troubleshooting" }, { label: stuck ? "Stuck or Softlock" : "Wash Progress" }]}
@@ -90,7 +90,7 @@ export default function HelpDetailPage({ slug }: { slug: string }) {
               <div><span>Soap will not clear</span><span>Tail, neck and hidden side</span><span>Rinse from another angle</span></div>
               <div><span>Nothing responds</span><span>Current game build</span><span>Update → Unstick → restart</span></div>
             </div>
-            <p><a href="https://gatordragongames.itch.io/dragnwash" target="_blank" rel="noreferrer">Read the player reports on the developer page ↗</a></p>
+            <p>If you can’t reach the other side of a rolled-over dragon, <Link href="/guides/how-to-wash#stand-up">use a quick tap to bring him back to his feet</Link>. Rubbing keeps him in the same pose.</p>
           </section>}
           <section>
             <h2>When to restart</h2>
@@ -105,7 +105,7 @@ export default function HelpDetailPage({ slug }: { slug: string }) {
             <h2>Out-of-bounds and escape experiments</h2>
             <p><span className="badge muted">COMMUNITY · VERSION-SENSITIVE</span> A community guide describes leaving the normal wash-station area. It is not a required route, secret ending or supported feature, and collision behavior can change after an update.</p>
             <p>Try movement experiments only on a run you can restart. Record the build, platform, scene and exact starting position. If you lose movement or interaction, use Unstick Kobold, reload the scene and test again without mods before reporting a base-game problem.</p>
-            <a href="https://ggguides.com/guide/dragn-wash-guide-how-to-wash-dragons-and-escape/" target="_blank" rel="noreferrer">Read the original community guide ↗</a>
+            <p>The <Link href="/updates#november-maintenance">November 5 update</Link> removed super jumps. If an older escape video relies on that extra height, repeating the jump on the current build may leave you short of the ledge. You can finish the story entirely inside the intended play area.</p>
           </section>}
           <section>
             <h2>Related guides</h2>
